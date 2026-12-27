@@ -53,5 +53,13 @@ server {
     listen 80;
     listen [::]:80;
     server_name spectre.micutu.com;
-    return 301 https://spectre.micutu.com$request_uri;
+    location ^~ /.well-known/acme-challenge/ {
+        root /var/www/letsencrypt;
+        default_type "text/plain";
+        try_files $uri =404;
+    }
+
+    location / {
+        return 301 https://spectre.micutu.com$request_uri;
+    }
 }
